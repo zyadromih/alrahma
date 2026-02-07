@@ -63,6 +63,22 @@ nav ul {
     align-items: center;
 }
 
+.hamburger {
+    display: none;
+    /* Hidden on desktop */
+    flex-direction: column;
+    cursor: pointer;
+    gap: 5px;
+    z-index: 1001;
+}
+
+.hamburger span {
+    width: 25px;
+    height: 3px;
+    background-color: var(--dark-text);
+    transition: 0.3s;
+}
+
 nav a,
 nav button {
     text-decoration: none;
@@ -304,13 +320,111 @@ body.light-mode .btn-facebook {
 /* ============================
    MEDIA QUERIES
 ============================ */
-@media(max-width:768px) {
+/* ============================
+   MEDIA QUERIES
+============================ */
+@media(max-width: 768px) {
+
+    /* Navigation */
+    nav {
+        padding: 1rem 1.5rem;
+    }
+
+    .hamburger {
+        display: flex;
+    }
+
+    nav ul {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        /* Below navbar */
+        right: 0;
+        width: 100%;
+        background-color: var(--card-bg);
+        padding: 2rem;
+        gap: 1.5rem;
+        box-shadow: 0 10px 15px rgba(0, 0, 0, 0.3);
+        z-index: 999;
+        text-align: center;
+        border-bottom: 2px solid var(--secondary-color);
+    }
+
+    /* When active class added via JS */
+    nav ul.active,
+    .nav-links.active {
+        display: flex;
+        animation: slideDown 0.3s ease-out;
+    }
+
+    @keyframes slideDown {
+        from {
+            opacity: 0;
+            transform: translateY(-20px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* Hamburger Animation */
+    .hamburger.active span:nth-child(1) {
+        transform: rotate(45deg) translate(5px, 5px);
+    }
+
+    .hamburger.active span:nth-child(2) {
+        opacity: 0;
+    }
+
+    .hamburger.active span:nth-child(3) {
+        transform: rotate(-45deg) translate(7px, -6px);
+    }
+
+    /* Hero */
+    #hero {
+        padding: 4rem 1rem;
+    }
+
     #hero h1 {
-        font-size: 2.5rem;
+        font-size: 2rem;
     }
 
     #hero h2 {
-        font-size: 1.5rem;
+        font-size: 1.3rem;
+    }
+
+    #hero p {
+        font-size: 1rem;
+    }
+
+    /* Sections */
+    section {
+        padding: 3rem 1rem;
+    }
+
+    section h2 {
+        font-size: 1.8rem;
+    }
+
+    /* Contact Icons */
+    .contact-icons-container {
+        gap: 2rem;
+    }
+
+    .contact-icon {
+        width: 120px;
+        height: 120px;
+    }
+
+    .contact-icon .icon-symbol {
+        font-size: 2.5rem;
+    }
+
+    .contact-icon span:last-child {
+        font-size: 1rem;
     }
 }
 
